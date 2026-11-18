@@ -26,7 +26,7 @@ function NavBar () {
                         <ul className='navbar-nav me-auto mb-lg-0'>
                             <li className=''>
                                 <NavLink 
-                                    to='/'
+                                    to='/registro'
                                     className={({isActive}) => (isActive ? activeStyle : 'text-white-50') + ' nav-link'}
                                 >
                                     Registro
