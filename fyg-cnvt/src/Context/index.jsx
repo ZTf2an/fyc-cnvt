@@ -1,10 +1,20 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState , useCallback } from "react";
 import { apiGet, apiPost } from "../services/apiPetition";
+import { AuthContext } from "../auth";
+// import {
+//     createErpThirdParty,
+//     fetchErpThirdParties,
+//     hasErpThirdParty,
+//     normalizeErpDocument
+// } from "../services/erpApi";
 import getLastUrl from "../Utils/getLastUrl";
+import { safeParse } from "../Utils/safeParse";
 
 export const RegistroContext = createContext();
 
 export const RegistroProvider= ({children}) => {
+    const { token , logout } = useContext(AuthContext);
+
     //Carga de datos al inicio de la aplicacion.
     const [loading , setLoading] = useState(true);
     const [serverError , setServerError] = useState(false);
@@ -95,25 +105,31 @@ export const RegistroProvider= ({children}) => {
     
     
     //Extrae la data de la hoja Sheets - la url es del servidor local http://localhost:3000
-    const fetchData = () => {
+    const fetchData = useCallback(() => {
         console.log('iniciando el fetch de datos');
         setData([]); //borrar
         setServerError(false);
         setLoading(true);
+        setActiveToast([])
         
         const onSuccessHandler = (data) => {
-            data = JSON.parse(data);
+            data = safeParse(data);
             setData(data.reverse());
             setLoading(false);
         };
         const onErrorHandler = (error) => {
             setServerError(true);
-            console.log(error)
-            setNewToast({msj: "No hay conexión. Revisar internet."})
+            setNewToast({msj: error || "No hay conexión. Revisar internet."})
+            logout();
+
         };
         apiGet('registros' , onSuccessHandler , onErrorHandler)
         console.log('fetch de datos finalizado');
-    };
+    }, [token]);
+    useEffect(() => {
+        if (token) fetchData();
+    }, [fetchData, token]);
+
     useEffect(()=>{
         fetchData();
     },[]);
@@ -205,7 +221,7 @@ export const RegistroProvider= ({children}) => {
             };
 
             apiPost(
-                {type : 'sendMail' , docType : type } ,
+                {type : 'sendMail' , docType : type , token : token} ,
                 {data:obj} , onSuccesHandler , onErrorHandler
             );
         } else {
