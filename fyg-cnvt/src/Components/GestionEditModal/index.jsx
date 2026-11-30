@@ -6,7 +6,7 @@ import { formatedDate } from '../../Utils/formatDate';
 // import Modal from 'react-bootstrap/Modal';
 
 function GestionEditModal () {
-    const { registroToEdit , editGestionModalIsOpen , setEditGestionModalIsOpen , editRow} = useContext(RegistroContext);
+    const { registroToEdit , editGestionModalIsOpen , setEditGestionModalIsOpen , editRow , setNewToast , token} = useContext(RegistroContext);
 
     const handleClose = () => setEditGestionModalIsOpen(false);
 
@@ -15,6 +15,38 @@ function GestionEditModal () {
         
         let params = parsedParams(e.target);
         editRow(registroToEdit.id , params , 'lote');
+    }; 
+
+    const generarCertificado = (item) => {
+        if (confirm("Va a generar el certificado de votaciones de "+item.cliente+".")) {
+            const onSuccessHandler = data => {
+                const result = JSON.parse(data);
+                setNewToast(result);
+            };
+
+            const onErrorHandler = error => {
+                setNewToast({status:'error' , msj : error})
+            }
+            
+            apiPost({type : 'createCertVot' , token : token} , {id : item.id , data : item} , onSuccessHandler , onErrorHandler )
+        };
+        setEditGestionModalIsOpen(false)
+    };
+
+    const validateCertVot = (obj) => {
+        let msj = `Falta por agregar:\n`
+        const bolean = (!!obj.modalidad && !!obj.nit && !!obj.fecha && !!obj.driveFolder && !!obj.remitenteCuenta);
+        if (!obj.modalidad) msj += "- Modalidad\n";
+        if (!obj.nit) {msj += "- Nit\n"};
+        if (!obj.fecha) {msj += "- Fecha\n"};
+        if (!obj.driveFolder) {msj += "- Carpeta de Drive\n"};
+        if (!obj.remitenteCuenta) {msj += "- Remitente de cuenta de Cobro"};
+        if (bolean) msj = "Es posible generar el certificado."
+        
+        return { 
+            msj : msj ,
+            isAbled : bolean
+        }
     }; 
 
     return (<Modal show={editGestionModalIsOpen} onHide={handleClose}>

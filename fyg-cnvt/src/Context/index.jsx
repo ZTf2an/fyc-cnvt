@@ -123,7 +123,7 @@ export const RegistroProvider= ({children}) => {
             logout();
 
         };
-        apiGet('/registros' , onSuccessHandler , onErrorHandler)
+        apiGet('/registros'+'?'+token , onSuccessHandler , onErrorHandler)
         console.log('fetch de datos finalizado');
     }, [token]);
     useEffect(() => {
@@ -177,7 +177,7 @@ export const RegistroProvider= ({children}) => {
                         setNewToast({status:"Error" , msj:error})
                     };
 
-                    apiPost({type : 'update'} , {id : id , data : changes} , onSuccesHandler , onErrorHandler);
+                    apiPost({type : 'update' , token : token} , {id : id , data : changes} , onSuccesHandler , onErrorHandler);
 
                 } else {
                     const onSuccesHandler = data => {
@@ -188,7 +188,7 @@ export const RegistroProvider= ({children}) => {
                         setNewToast({ status:"Error",msj:error});
                     };
 
-                    apiPost({type : 'edit'} , {id : id , data : changes} , onSuccesHandler ,onErrorHandler);
+                    apiPost({type : 'edit' , token : token} , {id : id , data : changes} , onSuccesHandler ,onErrorHandler);
                    
                 };
 
