@@ -6,7 +6,7 @@ import { apiPost } from "../../services/apiPetition";
 import getLastUrl from "../../Utils/getLastUrl";
 
 function EditModal({ regTarget }) {
-    const { editRow , editModalIsOpen , setEditModalIsOpen , setNewToast} = useContext(RegistroContext);
+    const { editRow , editModalIsOpen , setEditModalIsOpen , setNewToast , token} = useContext(RegistroContext);
 
     const editPdf = (target) => {
       editRow(target.id , {pdf : 'load'} , 'pdf' , false);
@@ -22,7 +22,7 @@ function EditModal({ regTarget }) {
       };
 
       apiPost(
-        {type : 'createpdf' , docType : 'COTIZACION'} ,
+        {type : 'createpdf' , docType : 'COTIZACION' , token : token} ,
         {id : target.id , data : {url : getLastUrl(target.docs)} } ,
         onSuccessHandler , onErrorHandler);
     };
@@ -41,7 +41,7 @@ function EditModal({ regTarget }) {
       };
       
       apiPost(
-        {type : 'updateDocs' , docType : 'COTIZACION'} ,
+        {type : 'updateDocs' , docType : 'COTIZACION' , token : token} ,
         {id : target.id , data : target } ,
         onSuccesHandler , onErrorHandler
       )

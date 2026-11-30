@@ -7,7 +7,7 @@ import { apiPost } from '../../services/apiPetition';
 // import Modal from 'react-bootstrap/Modal';
 
 function GestionEditModal () {
-    const { registroToEdit , editGestionModalIsOpen , setEditGestionModalIsOpen , editRow , setNewToast} = useContext(RegistroContext);
+    const { registroToEdit , editGestionModalIsOpen , setEditGestionModalIsOpen , editRow , setNewToast , token} = useContext(RegistroContext);
 
     const handleClose = () => setEditGestionModalIsOpen(false);
 
@@ -29,7 +29,7 @@ function GestionEditModal () {
                 setNewToast({status:'error' , msj : error})
             }
             
-            apiPost({type : 'createCertVot'} , {id : item.id , data : item} , onSuccessHandler , onErrorHandler )
+            apiPost({type : 'createCertVot' , token : token} , {id : item.id , data : item} , onSuccessHandler , onErrorHandler )
         };
         setEditGestionModalIsOpen(false)
     };

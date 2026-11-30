@@ -7,7 +7,7 @@ import "./CardGestion.css";
 import formatHour from "../../Utils/formatHour";
 import { apiPost } from "../../services/apiPetition";
 
-function CardGestion ({info , editRow , setNewToast}) {
+function CardGestion ({info , editRow , setNewToast , token }) {
     const preFecha = new Date(info.fecha);
     const fecha = new Date(preFecha.getUTCFullYear(), preFecha.getUTCMonth(), preFecha.getUTCDate());
 
@@ -41,7 +41,7 @@ function CardGestion ({info , editRow , setNewToast}) {
                 setNewToast({status: 'error', msj : error})
             };
 
-            apiPost({type : 'createFolder'} , {id : item.id , data : item} ,
+            apiPost({type : 'createFolder' , token : token } , {id : item.id , data : item} ,
                 onSuccessHandler , onErrorHandler 
             );
         };
@@ -61,7 +61,7 @@ function CardGestion ({info , editRow , setNewToast}) {
                 // alert(`Error : ${error}`)
             };
             apiPost(
-                {type : 'sendMail' , docType : 'folder'} , 
+                {type : 'sendMail' , docType : 'folder' , token : token} , 
                 { data : item } , 
                 onSuccesHandler , onErrorHandler
             );

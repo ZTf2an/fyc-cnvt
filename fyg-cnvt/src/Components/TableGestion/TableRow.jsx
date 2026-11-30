@@ -14,7 +14,7 @@ import { safeParse } from "../../Utils/safeParse";
 import { getRelativeTime } from "../../Utils/formatDate";
 import getLastUrl from "../../Utils/getLastUrl";
 
-function TableRow ({row , editRow , openModal , registroToEdit , toast }) {
+function TableRow ({row , editRow , openModal , registroToEdit , toast , token }) {
     const preFecha = new Date(row.fecha);
     const fecha = new Date(preFecha.getUTCFullYear(), preFecha.getUTCMonth(), preFecha.getUTCDate());
 
@@ -61,7 +61,7 @@ function TableRow ({row , editRow , openModal , registroToEdit , toast }) {
                 toast({status : 'error' , msj : error})
             };
 
-            apiPost({type : 'createFolder'} , {id : item.id , data : item} , onSuccesHandler , onErrorHandler)
+            apiPost({type : 'createFolder' , token : token} , {id : item.id , data : item} , onSuccesHandler , onErrorHandler)
         };
     };
 
@@ -79,7 +79,7 @@ function TableRow ({row , editRow , openModal , registroToEdit , toast }) {
                 toast({status : "error" , msj : error});
             };
 
-            apiPost({type:'sendMail' , docType : 'folder'} , { data : item} , onSuccesHandler , onErrorHandler );
+            apiPost({type:'sendMail' , docType : 'folder' , token : token} , { data : item} , onSuccesHandler , onErrorHandler );
         };
         return response
     };
