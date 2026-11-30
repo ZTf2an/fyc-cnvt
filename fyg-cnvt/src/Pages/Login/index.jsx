@@ -21,7 +21,7 @@ function Login() {
         setFeedback(null)
 
         apiPost(
-            { type : "login"},
+            { type : "login" , action : "login"},
             {
                 action : "login",
                 body: {

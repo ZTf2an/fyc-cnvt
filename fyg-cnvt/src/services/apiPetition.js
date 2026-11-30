@@ -7,11 +7,10 @@ import { safeParse } from "../Utils/safeParse";
  * @param {Function} onSuccess 
  * @param {Function} onError 
  */
-export function apiGet(path, onSuccess, onError, token) {
+export function apiGet(path, onSuccess, onError , token) {
     const tokenQuery = token
         ? `${path.includes('?') ? '&' : '?'}token=${encodeURIComponent(token)}`
         : '';
-        
 
     fetch(API_CNVT + path + tokenQuery)
         // .then(response => response.json() || response.text())
@@ -40,7 +39,6 @@ export function apiPost (querys , body , onSuccess , onError) {
     const keys = Object.keys(querys);
     const arrQuery = keys.map( key => `${key}=${querys[key]}`).join('&');
     const url = `${API_GAS}?${arrQuery}`;
-    // console.log(url)
 
     fetch( API_CNVT+'/globals' , {
         method : 'POST',

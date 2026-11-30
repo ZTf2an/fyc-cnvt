@@ -113,7 +113,6 @@ export const RegistroProvider= ({children}) => {
         setActiveToast([])
         
         const onSuccessHandler = (data) => {
-            data = safeParse(data);
             setData(data.reverse());
             setLoading(false);
         };
@@ -123,16 +122,14 @@ export const RegistroProvider= ({children}) => {
             logout();
 
         };
-        apiGet('/registros'+'?'+token , onSuccessHandler , onErrorHandler)
+        apiGet('/registros' , onSuccessHandler , onErrorHandler , token)
         console.log('fetch de datos finalizado');
     }, [token]);
+
     useEffect(() => {
         if (token) fetchData();
     }, [fetchData, token]);
 
-    useEffect(()=>{
-        fetchData();
-    },[]);
 
     const editType = {
         "modalidad" : (nombreCliente) => (`Está cambiando la modalidad de ${nombreCliente}`),
@@ -247,7 +244,8 @@ export const RegistroProvider= ({children}) => {
             editSideType , setEditSideType ,
             editGestionModalIsOpen , setEditGestionModalIsOpen ,
             ordenarFecha,
-            activeToast , newToast , setNewToast
+            activeToast , newToast , setNewToast , 
+            token
         }}>
             {children}
         </RegistroContext.Provider>
