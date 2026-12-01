@@ -17,6 +17,7 @@ const parsedParams = (arr) => {
 }
 
 const postData = (data , cb) => {
+    const tk = localStorage?.token;
     var xmlhttp = new XMLHttpRequest();
     xmlhttp.open("POST", API_CNVT+'/globals',true);
     xmlhttp.setRequestHeader('Content-Type', 'application/json');
@@ -32,7 +33,7 @@ const postData = (data , cb) => {
         console.log("Error ajax");
     };
     // console.log(data);
-    xmlhttp.send(JSON.stringify({url : API_GAS+'?type=cot' , body : data}));
+    xmlhttp.send(JSON.stringify({url : API_GAS+'?type=cot&token='+tk , body : data}));
 }
 
 const grabaOK = (response) => {
